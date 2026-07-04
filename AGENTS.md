@@ -1,3 +1,18 @@
+# Repo-Owned Codex Assets
+
+- Treat `.codex/` as the portable source of truth for this repository's Codex
+  skills, agents, environments, hooks, scripts, references, templates, and other
+  agent assets. See `.codex/README.md` for the sync policy.
+- When you create, discover, import, or materially improve a Codex asset that
+  produced a positive result for this repo, sync it into `.codex/` and include
+  the complete asset subtree as a sidecar in the next relevant commit or PR.
+- Keep machine-local Codex state out of the repo: do not commit auth material,
+  tokens, logs, session transcripts, sqlite state, plugin caches, build caches,
+  or files that depend on absolute paths for one workstation.
+- Before finalizing a change, check
+  `git status --short -- ':(top).codex' ':(top)AGENTS.md'` and call out any
+  `.codex` asset updates that should travel with the code change.
+
 # Rust/codex-rs
 
 In the codex-rs folder where the rust code lives:
